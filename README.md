@@ -5,13 +5,17 @@ A full-stack RAG (Retrieval-Augmented Generation) application that lets you uplo
 ## ⚡ Quick Start
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/EliorEstrin/RAG-Demo.git
 cd RAG-Demo
-./setup.sh
-./run.sh
+./quick-start.sh  # Instant demo (30 seconds)
 ```
 
 That's it! Your app will be running at [http://localhost:3000](http://localhost:3000)
+
+### 🚀 Quick vs Full Setup
+
+- **Quick Demo**: `./quick-start.sh` - Light version, runs immediately
+- **Full RAG**: `./setup.sh && ./run.sh` - Complete features with all AI models
 
 ## 🚀 Features
 
@@ -30,13 +34,18 @@ That's it! Your app will be running at [http://localhost:3000](http://localhost:
 
 ## 🛠️ Development
 
-### Option 1: Quick Setup (Recommended)
+### Option 1: Quick Demo (Recommended for first try)
 ```bash
-./setup.sh    # One-time setup
-./run.sh      # Start the application
+./quick-start.sh    # Instant demo with light dependencies
 ```
 
-### Option 2: Manual Setup
+### Option 2: Full Setup (Complete RAG features)
+```bash
+./setup.sh    # One-time setup with all dependencies
+./run.sh      # Start the full application
+```
+
+### Option 3: Manual Setup
 ```bash
 # Backend
 cd backend
@@ -51,7 +60,7 @@ npm install
 npm run dev
 ```
 
-### Option 3: Docker
+### Option 4: Docker
 ```bash
 docker-compose up --build
 ```
@@ -111,8 +120,9 @@ RAG-Demo/
 │   │   ├── pages/     # Page components
 │   │   └── services/  # API services
 │   └── package.json
-├── setup.sh          # Setup script
-├── run.sh            # Run script
+├── setup.sh          # Full setup script
+├── run.sh            # Run full application
+├── quick-start.sh    # Instant demo script
 └── docker-compose.yml # Docker setup
 ```
 

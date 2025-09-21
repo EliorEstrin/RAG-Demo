@@ -27,9 +27,11 @@ This is a full-stack RAG (Retrieval-Augmented Generation) application that allow
 
 ### Quick Start (Recommended)
 ```bash
-./setup.sh    # One-time setup of dependencies and environment files
-./run.sh      # Start both backend and frontend in production mode
-./dev.sh      # Start both backend and frontend in development mode
+./quick-start.sh  # Instant demo with light dependencies (30 seconds)
+# OR for full features:
+./setup.sh        # One-time setup of all dependencies and environment files
+./run.sh          # Start both backend and frontend in production mode
+./dev.sh          # Start both backend and frontend in development mode
 ```
 
 ### Manual Setup (Alternative)
@@ -148,9 +150,11 @@ RAG-Demo/
 
 ### Super Quick Start for New Developers
 ```bash
-git clone <repository-url>
+git clone https://github.com/EliorEstrin/RAG-Demo.git
 cd RAG-Demo
-./dev.sh    # This ONE command sets up everything and starts the app!
+./quick-start.sh    # Instant demo (30 seconds) - light dependencies
+# OR
+./dev.sh           # Full setup and start (5-10 minutes) - all features
 ```
 
 The scripts are intelligent and will:
@@ -162,7 +166,8 @@ The scripts are intelligent and will:
 - 🔄 Handle graceful shutdown with Ctrl+C
 
 ### Available Scripts
-- `./setup.sh` - One-time project setup (dependencies, env files)
+- `./quick-start.sh` - Instant demo with light dependencies (30 seconds)
+- `./setup.sh` - One-time project setup with full dependencies (5-10 minutes)
 - `./dev.sh` - Development mode with auto-setup and hot reload
 - `./run.sh` - Production mode with auto-setup
 - `docker-compose up --build` - Containerized option
@@ -176,3 +181,5 @@ The scripts are intelligent and will:
 - The chat interface shows source attribution with similarity scores
 - Scripts automatically detect missing dependencies and install them
 - Environment files (.env) are automatically created from examples during setup
+- `quick-start.sh` provides instant demo with minimal dependencies for immediate testing
+- Heavy ML dependencies (torch, transformers, chromadb) only installed when needed for full features
