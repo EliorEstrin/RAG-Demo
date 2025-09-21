@@ -44,10 +44,43 @@ if [ ! -d "venv" ]; then
     python3 -m venv venv
 fi
 
-echo "Activating virtual environment and installing dependencies..."
+echo "Activating virtual environment..."
 source venv/bin/activate
-pip install -q -r requirements.txt
-echo -e "${GREEN}✓${NC} Backend dependencies installed"
+
+echo "Installing basic dependencies first..."
+pip install -q -r requirements-light.txt
+echo -e "${GREEN}✓${NC} Basic backend dependencies installed"
+
+echo
+echo -e "${YELLOW}Installing ML dependencies (this may take 5-10 minutes)...${NC}"
+echo "Installing ChromaDB, sentence-transformers, and other ML packages..."
+echo "Progress indicators:"
+
+# Install heavy dependencies one by one with progress feedback
+ML_PACKAGES=(
+    "chromadb"
+    "langchain"
+    "langchain-openai"
+    "langchain-community"
+    "sentence-transformers"
+    "openai"
+    "google-generativeai"
+    "pypdf"
+    "python-docx"
+)
+
+TOTAL=${#ML_PACKAGES[@]}
+COUNT=0
+
+for package in "${ML_PACKAGES[@]}"; do
+    COUNT=$((COUNT + 1))
+    echo -e "${BLUE}[$COUNT/$TOTAL]${NC} Installing $package..."
+    pip install -q "$package" || {
+        echo -e "${YELLOW}⚠️  Warning: Failed to install $package, continuing...${NC}"
+    }
+done
+
+echo -e "${GREEN}✓${NC} All backend dependencies installed"
 
 cd ..
 

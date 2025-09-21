@@ -34,6 +34,18 @@ This is a full-stack RAG (Retrieval-Augmented Generation) application that allow
 ./dev.sh          # Start both backend and frontend in development mode
 ```
 
+### Linting and Type Checking
+```bash
+# Frontend linting and type checking
+cd frontend
+npm run lint      # ESLint with TypeScript support
+npm run build     # TypeScript compilation + Vite build
+
+# Backend (no specific linting configured, uses standard Python)
+cd backend
+python -m py_compile app/  # Basic Python syntax checking
+```
+
 ### Manual Setup (Alternative)
 ```bash
 # Backend
